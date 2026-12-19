@@ -16,6 +16,7 @@
         @auth
             <nav class="flex items-center gap-1" aria-label="Admin">
                 <a href="{{ route('admin.leads.index') }}" class="rounded-full px-4 py-2 text-sm font-semibold tracking-wider uppercase {{ request()->routeIs('admin.leads.*') ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground' }}">Leads</a>
+                <a href="{{ route('admin.vehicles.index') }}" class="rounded-full px-4 py-2 text-sm font-semibold tracking-wider uppercase {{ request()->routeIs('admin.vehicles.*') ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground' }}">Vehicles</a>
                 <a href="{{ route('admin.stories.index') }}" class="rounded-full px-4 py-2 text-sm font-semibold tracking-wider uppercase {{ request()->routeIs('admin.stories.*') ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground' }}">Stories</a>
             </nav>
             <div class="ml-auto flex items-center gap-3">

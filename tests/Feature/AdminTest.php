@@ -156,4 +156,40 @@ class AdminTest extends TestCase
             ->post('/admin/stories', ['name' => 'A', 'quote' => 'short'])
             ->assertSessionHasErrors(['name', 'quote']);
     }
+
+    public function test_admin_can_create_and_update_a_vehicle(): void
+    {
+        $admin = $this->admin();
+
+        $this->actingAs($admin)
+            ->post('/admin/vehicles', [
+                'name' => 'KP A72',
+                'slug' => 'a72',
+                'kicker' => 'City ready',
+                'category' => 'personal',
+                'highlights' => "Range: Up to 250 km\nSeats: 5",
+                'specs' => 'Body: Compact hatchback',
+                'points' => "Zero emissions\nBuilt in Tanzania",
+                'is_active' => '1',
+                'sort_order' => 2,
+            ])
+            ->assertRedirect('/admin/vehicles');
+
+        $vehicle = Vehicle::query()->where('slug', 'a72')->firstOrFail();
+        $this->assertSame([['label' => 'Range', 'value' => 'Up to 250 km'], ['label' => 'Seats', 'value' => '5']], $vehicle->highlights);
+        $this->assertSame(['Zero emissions', 'Built in Tanzania'], $vehicle->points);
+        $this->assertTrue($vehicle->is_active);
+
+        $this->actingAs($admin)
+            ->put(route('admin.vehicles.update', $vehicle), [
+                'name' => 'KP A72 updated',
+                'slug' => 'a72',
+                'category' => 'business',
+                'is_active' => '1',
+            ])
+            ->assertRedirect('/admin/vehicles');
+
+        $this->assertSame('KP A72 updated', $vehicle->fresh()->name);
+        $this->assertSame('business', $vehicle->fresh()->category);
+    }
 }

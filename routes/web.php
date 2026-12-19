@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\LeadController;
 use App\Http\Controllers\Admin\StoryController;
+use App\Http\Controllers\Admin\VehicleController;
 use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\ProjectsController;
@@ -44,5 +45,12 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::patch('stories/{story}/publish', [StoryController::class, 'setPublished'])->name('stories.publish');
         Route::patch('stories/{story}/move', [StoryController::class, 'move'])->name('stories.move');
         Route::delete('stories/{story}', [StoryController::class, 'destroy'])->name('stories.destroy');
+
+        Route::get('vehicles', [VehicleController::class, 'index'])->name('vehicles.index');
+        Route::get('vehicles/create', [VehicleController::class, 'create'])->name('vehicles.create');
+        Route::post('vehicles', [VehicleController::class, 'store'])->name('vehicles.store');
+        Route::get('vehicles/{vehicle}/edit', [VehicleController::class, 'edit'])->name('vehicles.edit');
+        Route::put('vehicles/{vehicle}', [VehicleController::class, 'update'])->name('vehicles.update');
+        Route::delete('vehicles/{vehicle}', [VehicleController::class, 'destroy'])->name('vehicles.destroy');
     });
 });
