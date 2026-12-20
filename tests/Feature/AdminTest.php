@@ -7,6 +7,8 @@ use App\Models\TestDrive;
 use App\Models\User;
 use App\Models\Vehicle;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AdminTest extends TestCase
@@ -155,6 +157,42 @@ class AdminTest extends TestCase
         $this->actingAs($this->admin())
             ->post('/admin/stories', ['name' => 'A', 'quote' => 'short'])
             ->assertSessionHasErrors(['name', 'quote']);
+    }
+
+    public function test_vehicle_and_story_photos_can_be_uploaded(): void
+    {
+        Storage::fake('public');
+        $admin = $this->admin();
+
+        $this->actingAs($admin)
+            ->post('/admin/vehicles', [
+                'name' => 'Photo Car',
+                'slug' => 'photo-car',
+                'category' => 'personal',
+                'image' => UploadedFile::fake()->image('car.jpg'),
+            ])
+            ->assertRedirect('/admin/vehicles');
+
+        $vehicle = Vehicle::query()->where('slug', 'photo-car')->firstOrFail();
+        $this->assertNotNull($vehicle->image);
+        Storage::disk('public')->assertExists(str_replace('/storage/', '', $vehicle->image));
+
+        $this->actingAs($admin)
+            ->post('/admin/stories', [
+                'name' => 'Photo Driver',
+                'quote' => 'Great car for photos.',
+                'photo' => UploadedFile::fake()->image('driver.jpg'),
+            ])
+            ->assertRedirect();
+
+        $story = DriverStory::query()->where('name', 'Photo Driver')->firstOrFail();
+        $this->assertNotNull($story->photo_path);
+        Storage::disk('public')->assertExists($story->photo_path);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.vehicles.destroy', $vehicle))
+            ->assertRedirect('/admin/vehicles');
+        $this->assertDatabaseMissing('vehicles', ['id' => $vehicle->id]);
     }
 
     public function test_admin_can_create_and_update_a_vehicle(): void

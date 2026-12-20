@@ -28,7 +28,7 @@
                     <div class="flex flex-wrap items-center gap-3 p-4">
                         <div class="min-w-0 flex-1">
                             <p class="text-xs font-bold tracking-wider text-muted-foreground uppercase">{{ $vehicle->kicker }} / {{ ucfirst($vehicle->category) }}</p>
-                            <p class="truncate font-display text-2xl uppercase">{{ $vehicle->name }}</p>
+                            <a class="truncate font-display text-2xl uppercase hover:underline" href="{{ route('admin.vehicles.edit', $vehicle) }}">{{ $vehicle->name }}</a>
                         </div>
                         <span class="rounded-full px-2.5 py-1 text-[11px] font-bold uppercase {{ $vehicle->is_active ? 'bg-accent text-accent-foreground' : 'bg-secondary text-muted-foreground' }}">{{ $vehicle->is_active ? 'Live' : 'Hidden' }}</span>
                         <a href="{{ route('admin.vehicles.edit', $vehicle) }}" aria-label="Edit {{ $vehicle->name }}" class="grid size-9 place-items-center rounded-full bg-secondary hover:bg-border">

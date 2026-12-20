@@ -46,7 +46,7 @@
                             <tr class="hover:bg-muted/40">
                                 <td class="px-4 py-3 whitespace-nowrap">{{ $lead->created_at->format('j M') }}</td>
                                 <td class="px-4 py-3">
-                                    <p class="font-semibold">{{ $lead->full_name }}</p>
+                                    <a class="font-semibold hover:underline" href="{{ route('admin.leads.show', $lead) }}">{{ $lead->full_name }}</a>
                                     @if ($lead->company_name)
                                         <p class="text-xs text-muted-foreground">{{ $lead->company_name }}</p>
                                     @endif
