@@ -31,6 +31,12 @@
 </header>
 
 <main class="mx-auto w-full max-w-[1400px] px-5 py-10 sm:px-8">
+    @if (auth()->check() && app()->isLocal() && config('kp_local_sso.directory'))
+        <a href="http://127.0.0.1:5174/dashboard" class="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
+            <span aria-hidden="true">←</span> Back to KP Control
+        </a>
+    @endif
+
     @if (session('status'))
         <p class="mb-6 rounded-xl bg-[#d7f75b]/40 px-4 py-3 text-sm font-medium">{{ session('status') }}</p>
     @endif

@@ -54,3 +54,8 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::delete('vehicles/{vehicle}', [VehicleController::class, 'destroy'])->name('vehicles.destroy');
     });
 });
+
+if (app()->isLocal() && config('kp_local_sso.directory')) {
+    $registerLocalSso = require dirname(base_path(), 1).'/KP Control/local-sso/laravel.php';
+    $registerLocalSso('kp-motors', 5181, '/admin/kp-control');
+}

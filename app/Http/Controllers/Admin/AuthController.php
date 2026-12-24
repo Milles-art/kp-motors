@@ -6,13 +6,20 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use KpControl\LocalSso\OwnerSession;
 
 class AuthController
 {
-    public function create(): View|RedirectResponse
+    public function create(Request $request): View|RedirectResponse
     {
         if (Auth::user()?->is_admin) {
             return redirect()->route('admin.leads.index');
+        }
+
+        if (app()->isLocal() && config('kp_local_sso.directory') && ! $request->boolean('standalone')) {
+            require_once dirname(base_path(), 1).'/KP Control/local-sso/OwnerSession.php';
+
+            return OwnerSession::redirectFrom($request, 'kp-motors', '/admin');
         }
 
         return view('admin.login');
@@ -32,6 +39,7 @@ class AuthController
         }
 
         $request->session()->regenerate();
+        $request->session()->put('kp_control_generation', 'standalone');
 
         if (! $request->user()->is_admin) {
             return redirect()->route('public.home');
